@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sites · every page on theoko.github.io</title>
+<meta name="description" content="An index of every site published on theoko.github.io, pulled live from GitHub.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0a'/%3E%3Cpath d='M9 11h14M9 16h14M9 21h9' stroke='%23ff5a1f' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+html,body{background:#0a0a0a;color:#f2f0ea}
+:root{
+  --bg:#0a0a0a;--fg:#f2f0ea;--muted:rgba(242,240,234,.64);--faint:rgba(242,240,234,.4);
+  --line:rgba(242,240,234,.12);--accent:#ff5a1f;
+  --sans:'Geist',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);--ease-state:cubic-bezier(.4,0,.2,1);
+  --gut:clamp(20px,4.4vw,64px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;font:300 16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent);color:var(--bg)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
+em{font-family:var(--serif);font-style:italic;font-weight:400}
+.mono{font:400 11px/1.2 var(--mono);letter-spacing:.18em;text-transform:uppercase}
+.grain{position:fixed;inset:-50%;z-index:100;pointer-events:none;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.nav{display:flex;align-items:center;justify-content:space-between;padding:18px var(--gut)}
+.mark{display:flex;align-items:baseline;gap:6px;text-decoration:none;font:500 17px/1 var(--sans);letter-spacing:-.03em}
+.mark span{font:400 12px/1 var(--mono);color:var(--accent);letter-spacing:.04em}
+.status{display:flex;align-items:center;gap:10px;color:var(--faint)}
+.status i{width:7px;height:7px;border-radius:50%;background:var(--faint);transition:background .4s}
+.status.live i{background:var(--accent);box-shadow:0 0 0 0 rgba(255,90,31,.5);animation:ping 2.4s var(--ease-state) 3}
+@keyframes ping{70%{box-shadow:0 0 0 8px rgba(255,90,31,0)}100%{box-shadow:0 0 0 0 rgba(255,90,31,0)}}
+
+header.top{padding:clamp(56px,12vh,140px) var(--gut) clamp(40px,7vh,72px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:32px}
+.eyebrow{color:var(--faint);margin:0 0 26px}
+h1{margin:0;font:400 clamp(52px,9vw,148px)/.92 var(--sans);letter-spacing:-.05em}
+h1 em{color:var(--muted);letter-spacing:-.03em}
+h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+h1 .ln>span{display:inline-block}
+.sub{max-width:34rem;margin:28px 0 0;font-size:clamp(16px,1.25vw,18px);color:var(--muted)}
+.count{text-align:right}
+.count b{display:block;font:400 clamp(96px,14vw,220px)/.8 var(--serif);font-style:italic;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:-.04em;padding-right:.12em}
+.count .mono{color:var(--faint)}
+
+.index{list-style:none;margin:0;padding:0 var(--gut);border-top:1px solid var(--line)}
+.row{position:relative;border-bottom:1px solid var(--line)}
+.row a{display:grid;grid-template-columns:64px minmax(0,1.15fr) minmax(0,1fr) 120px 48px;align-items:center;gap:24px;
+  padding:clamp(22px,3.4vh,34px) 0;text-decoration:none;min-height:44px}
+.row::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform .6s var(--ease)}
+.row:hover::after,.row:focus-within::after{transform:scaleX(1)}
+.n{font:400 12px var(--mono);letter-spacing:.14em;color:var(--faint)}
+.name{display:block;font:400 clamp(30px,3.6vw,56px)/1 var(--sans);letter-spacing:-.045em;transition:transform .5s var(--ease),color .3s}
+.path{display:block;margin-top:10px;font:400 12px var(--mono);letter-spacing:.1em;color:var(--accent)}
+.desc{color:var(--muted);font-size:15px;max-width:40ch}
+.when{color:var(--faint);text-align:right}
+.go{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(242,240,234,.22);transition:transform .4s var(--ease),background .3s,border-color .3s,color .3s}
+.row a:hover .name,.row a:focus-visible .name{transform:translateX(14px)}
+.row a:hover .go,.row a:focus-visible .go{background:var(--accent);border-color:var(--accent);color:#0a0a0a;transform:rotate(-45deg)}
+.row.fresh .n::after{content:" · new";color:var(--accent)}
+
+.js .rise{opacity:0;transform:translateY(105%)}
+.js .fade{opacity:0;transform:translateY(22px);filter:blur(8px)}
+.ready .rise{opacity:1;transform:none;transition:transform 1.1s var(--ease) var(--d,0s),opacity .6s var(--ease) var(--d,0s)}
+.ready .fade{opacity:1;transform:none;filter:none;transition:opacity .9s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s),filter .9s var(--ease) var(--d,0s)}
+
+/* live preview that trails the cursor */
+.peek{position:fixed;left:0;top:0;z-index:30;width:420px;height:262px;border-radius:18px;overflow:hidden;pointer-events:none;
+  background:#111;box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 1px rgba(242,240,234,.14);
+  opacity:0;transform:translate3d(-999px,-999px,0) scale(.92);transition:opacity .3s var(--ease-state)}
+.peek.on{opacity:1}
+.peek iframe{position:absolute;left:0;top:0;width:1440px;height:900px;border:0;transform:scale(calc(420/1440));transform-origin:0 0;opacity:0;transition:opacity .35s}
+.peek iframe.show{opacity:1}
+.peek .bar{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:10px 14px;background:linear-gradient(transparent,rgba(10,10,10,.92));color:var(--muted)}
+
+footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:clamp(56px,10vh,100px) var(--gut) 36px;color:var(--faint)}
+footer a{text-decoration:none}footer a:hover{color:var(--fg)}
+
+@media (max-width:1023px){
+  header.top{grid-template-columns:1fr}
+  .count{text-align:left}
+  .row a{grid-template-columns:40px minmax(0,1fr) 44px;gap:6px 14px}
+  .row .n{grid-row:1}
+  .row .desc{grid-column:2;grid-row:2;font-size:14px}
+  .row .when{grid-column:2;grid-row:3;text-align:left}
+  .row .go{grid-column:3;grid-row:1}
+  .peek{display:none}
+}
+@media (hover:none){.peek{display:none}}
+@media (prefers-reduced-motion:reduce){
+  .js .rise,.js .fade{opacity:1;transform:none;filter:none}
+  .ready .rise,.ready .fade{transition:none}
+  .name,.go,.row::after{transition:none}
+  .status.live i{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<nav class="nav" aria-label="Site">
+  <a class="mark" href="/" aria-label="theoko home">theoko<span>/sites</span></a>
+  <span class="status mono" id="status" role="status"><i aria-hidden="true"></i><span id="statusText">Saved list</span></span>
+</nav>
+
+<main>
+  <header class="top">
+    <div>
+      <p class="mono eyebrow fade" style="--d:.05s">theoko.github.io · index</p>
+      <h1 aria-label="Every site, one index."><span class="ln" aria-hidden="true"><span class="rise" style="--d:.15s">Every site,</span></span><span class="ln" aria-hidden="true"><span class="rise" style="--d:.27s"><em>one index.</em></span></span></h1>
+      <p class="sub fade" style="--d:.55s">Everything I've published on theoko.github.io. The list is read live from GitHub, so a new site shows up here the day it ships.</p>
+    </div>
+    <div class="count fade" style="--d:.7s"><b id="count">05</b><span class="mono">sites live</span></div>
+  </header>
+
+  <ol class="index" id="index">
+    <!-- Saved list (no-JS fallback); the script replaces it with GitHub's current list. -->
+    <li class="row"><a href="/tech/"><span class="n">01</span><span><span class="name">Be where it's built</span><span class="path">/tech</span></span><span class="desc">A five-stop plan, reasoned from first principles, to move from Boston to the Bay Area by summer 2027.</span><span class="when mono">Nov 27, 2026</span><span class="go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+    <li class="row"><a href="/kobe/"><span class="n">02</span><span><span class="name">The work nobody watches</span><span class="path">/kobe</span></span><span class="desc">Kobe Bryant's daily loop of practice, film, recovery and mindset, and how to run the same loop in your own day.</span><span class="when mono">Nov 27, 2026</span><span class="go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+    <li class="row"><a href="/digalakis/"><span class="n">03</span><span><span class="name">Read the work, then ask</span><span class="path">/digalakis</span></span><span class="desc">My plan for becoming a research assistant in trustworthy AI at Boston University: three papers, three questions, one email.</span><span class="when mono">Nov 27, 2026</span><span class="go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+    <li class="row"><a href="/"><span class="n">04</span><span><span class="name">Selected work</span><span class="path">/</span></span><span class="desc">Systems for markets, search, and the tooling around them.</span><span class="when mono">Nov 27, 2026</span><span class="go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+    <li class="row"><a href="/grad/"><span class="n">05</span><span><span class="name">Grad school, Fall 2027</span><span class="path">/grad</span></span><span class="desc">Six PhD and two master's applications for Fall 2027, each set against its program's official deadline.</span><span class="when mono">Nov 26, 2026</span><span class="go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+  </ol>
+</main>
+
+<footer class="mono">
+  <span>Theodore Konstantopoulos</span>
+  <span id="checked">Saved list · Nov 27, 2026</span>
+  <a href="https://github.com/theoko">github.com/theoko ↗</a>
+</footer>
+
+<div class="peek" id="peek" aria-hidden="true"><div class="bar mono" id="peekBar"></div></div>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canHover = matchMedia('(hover: hover) and (min-width: 1024px)').matches;
+  const root = document.documentElement;
+  const list = document.getElementById('index');
+  const pad = n => String(n).padStart(2, '0');
+  const fmtDate = iso => new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  const ARROW = '<svg width="14" height="14" viewBox="0 0 14 14"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  list.querySelectorAll('.row').forEach((r, i) => { r.classList.add('fade'); r.style.setProperty('--d', (0.8 + i * 0.09).toFixed(2) + 's'); });
+
+  // count-up 00 -> N
+  const countEl = document.getElementById('count');
+  const countTo = (n) => {
+    if (reduce) { countEl.textContent = pad(n); return; }
+    const t0 = performance.now(), dur = 1100;
+    const step = (t) => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      countEl.textContent = pad(Math.round(n * e)); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(() => requestAnimationFrame(() => { root.classList.add('ready'); countTo(list.children.length); }));
+
+  // Live list: every theoko repo with GitHub Pages on, except this one. The built-in list stays if GitHub can't be reached.
+  const saved = new Map([...list.querySelectorAll('.row a')].map(a => [a.getAttribute('href'), a.closest('.row')]));
+  const pathOf = name => name === 'theoko.github.io' ? '/' : '/' + name + '/';
+  const status = document.getElementById('status'), statusText = document.getElementById('statusText');
+
+  const readMeta = async (href) => {   // same origin, so a new site's own title and description can be read
+    try {
+      const doc = new DOMParser().parseFromString(await (await fetch(href, { cache: 'no-store' })).text(), 'text/html');
+      return { title: (doc.querySelector('title')?.textContent || '').split(/ · | — | \| /)[0].trim(),
+               desc: doc.querySelector('meta[name="description"]')?.getAttribute('content') || '' };
+    } catch { return { title: '', desc: '' }; }
+  };
+  const makeRow = (href, title, desc) => {
+    const li = document.createElement('li'); li.className = 'row fresh';
+    const a = document.createElement('a'); a.href = href;
+    a.innerHTML = `<span class="n"></span><span><span class="name"></span><span class="path"></span></span><span class="desc"></span><span class="when mono"></span><span class="go" aria-hidden="true">${ARROW}</span>`;
+    a.querySelector('.name').textContent = title || href;
+    a.querySelector('.path').textContent = href === '/' ? '/' : href.replace(/\/$/, '');
+    a.querySelector('.desc').textContent = desc;
+    li.appendChild(a); return li;
+  };
+
+  (async () => {
+    try {
+      const res = await fetch('https://api.github.com/users/theoko/repos?per_page=100&type=owner', { headers: { Accept: 'application/vnd.github+json' } });
+      if (!res.ok) throw new Error(res.status);
+      const repos = (await res.json()).filter(r => r.has_pages && r.name !== 'sites' && !r.archived && !r.private);
+      if (!repos.length) throw new Error('empty');
+      repos.sort((a, b) => b.pushed_at.localeCompare(a.pushed_at) || a.name.localeCompare(b.name));
+      const rows = [];
+      for (const r of repos) {
+        const href = pathOf(r.name);
+        const row = saved.get(href) || await readMeta(href).then(m => makeRow(href, m.title || r.name, m.desc || r.description || ''));
+        row.querySelector('.when').textContent = fmtDate(r.pushed_at);
+        rows.push(row);
+      }
+      list.replaceChildren(...rows);   // a saved site GitHub no longer lists drops out
+      rows.forEach((row, i) => row.querySelector('.n').textContent = pad(i + 1));
+      countEl.textContent = pad(rows.length);
+      status.classList.add('live'); statusText.textContent = 'Live from GitHub';
+      document.getElementById('checked').textContent = 'Checked ' + new Date().toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+    } catch {
+      statusText.textContent = 'Saved list';
+    }
+  })();
+
+  // Live preview that trails the cursor (desktop with a mouse only).
+  if (!canHover) return;
+  const peek = document.getElementById('peek'), bar = document.getElementById('peekBar');
+  const frames = new Map();
+  let tx = -999, ty = -999, x = -999, y = -999, raf = 0, current = null;
+  const place = () => {
+    x += (tx - x) * (reduce ? 1 : 0.16); y += (ty - y) * (reduce ? 1 : 0.16);
+    const tilt = reduce ? 0 : Math.max(-6, Math.min(6, (tx - x) * 0.04));
+    peek.style.transform = `translate3d(${x}px,${y}px,0) rotate(${tilt}deg) scale(${peek.classList.contains('on') ? 1 : .92})`;
+    raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.3 ? requestAnimationFrame(place) : 0;
+  };
+  const show = (href) => {
+    if (current === href) return; current = href;
+    if (!frames.has(href)) {
+      const f = document.createElement('iframe'); f.src = href; f.tabIndex = -1; f.title = ''; f.setAttribute('aria-hidden', 'true');
+      peek.insertBefore(f, bar); frames.set(href, f);
+    }
+    frames.forEach((fr, k) => fr.classList.toggle('show', k === href));
+    bar.textContent = 'theoko.github.io' + (href === '/' ? '' : href.replace(/\/$/, ''));
+  };
+  list.addEventListener('pointermove', (e) => {
+    const a = e.target.closest('.row a'); if (!a) return;
+    show(a.getAttribute('href'));
+    tx = Math.min(innerWidth - 436, e.clientX + 28); ty = Math.max(16, Math.min(innerHeight - 278, e.clientY - 131));
+    if (!peek.classList.contains('on')) { x = tx; y = ty + 20; peek.classList.add('on'); }
+    if (!raf) raf = requestAnimationFrame(place);
+  });
+  list.addEventListener('pointerleave', () => { peek.classList.remove('on'); current = null; if (!raf) raf = requestAnimationFrame(place); });
+})();
+</script>
+</body>
+</html>
